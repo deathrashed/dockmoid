@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.4.0 — 2026-12-19
+
+The 15 October candidate was never published; everything below ships together as 2.4.0.
 
 - **Package ID changed** from `dockmoid.plasmoid` to `com.github.deathrashed.dockmoid`, the
   reverse-domain form Plasma widgets use. Plasma sees it as a new widget: existing widgets keep the old
@@ -206,7 +208,7 @@
 - Faster record lookups, cached view settings and one fewer pass over log lines.
 - Removed three unused settings pages that duplicated live ones.
 
-## 2.4.0 — 2026-10-15
+## 2.4.0 candidate notes — 2026-10-15
 
 This release refreshes the main layout, settings, diagnostics and Compose service visibility.
 

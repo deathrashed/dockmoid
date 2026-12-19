@@ -1,4 +1,4 @@
-# Dockmoid 2.4.0 — 15 October 2026
+# Dockmoid 2.4.0 — 19 December 2026
 
 This release refreshes the main layout, settings, diagnostics and Compose service visibility.
 
@@ -14,6 +14,13 @@ This release refreshes the main layout, settings, diagnostics and Compose servic
 - Framed Docker Hub results show stars/downloads, Official filtering and sorting of returned results.
 - Inspect Tree/Raw and expansion controls, ANSI log colors, clearer disclosures and aligned resources.
 - Short-lived read caches, duplicate stats guards and scrollbar-loop fixes reduce avoidable work.
+
+## Upgrading: package ID changed
+
+The package ID is now `com.github.deathrashed.dockmoid` (was `dockmoid.plasmoid`), so Plasma treats it as a
+new widget. Existing widgets keep the old package until moved; docs/USER_GUIDE.md → "Upgrading from
+dockmoid.plasmoid" moves them with their settings. Other changes since the October candidate (inspector
+strip, side-by-side layout, lighter start-up, translation template move) are listed in CHANGELOG.md.
 
 ## Validation and limits
 
