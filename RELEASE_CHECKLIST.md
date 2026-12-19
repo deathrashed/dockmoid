@@ -1,6 +1,6 @@
 # Dockmoid 2.4.0 release checklist
 
-Prepared 15 October 2026. This repository is release preparation; it does not imply a GitHub Release or
+Prepared 15 October 2026, updated 19 December 2026. This repository is release preparation; it does not imply a GitHub Release or
 KDE Store submission has already been published. See docs/STORE_LISTING.md for the paste-ready listing
 and docs/RELEASE_NOTES.md for release notes.
 
