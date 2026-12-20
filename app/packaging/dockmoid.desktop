@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Dockmoid
+Exec=dockmoid
+Icon=dockmoid
+Terminal=false
+Categories=System;
