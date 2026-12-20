@@ -208,7 +208,7 @@ The 15 October candidate was never published; everything below ships together as
 - Faster record lookups, cached view settings and one fewer pass over log lines.
 - Removed three unused settings pages that duplicated live ones.
 
-## 2.4.0 candidate notes — 2026-10-15
+### Earlier 2.4.0 candidate notes (15 October)
 
 This release refreshes the main layout, settings, diagnostics and Compose service visibility.
 

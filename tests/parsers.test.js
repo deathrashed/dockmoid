@@ -66,6 +66,20 @@ assert.strictEqual(P.trackThresholds(st, hot, 90000, {cpu:90,mem:0,seconds:60}).
 const rules = P.parseProbeRules("web=http://localhost:8080/health\nbad=ftp://x\n$(x)=http://a");
 assert.strictEqual(rules.length, 2); assert.strictEqual(P.probeUrlFor({name:"Web",probeUrl:""}, rules), "http://localhost:8080/health");
 assert.strictEqual(P.probeUrlFor({name:"x",probeUrl:"http://a/b'rm"}, []), "");
+assert.strictEqual(P.probeUrlFor({name:"x",probeUrl:"http://169.254.169.254/latest"}, []), "");
+assert.strictEqual(P.probeUrlFor({name:"x",probeUrl:"http://[fe80::1]/"}, []), "");
+assert.strictEqual(P.probeUrlFor({name:"x",probeUrl:"http://0.0.0.0:80/"}, []), "");
+assert.strictEqual(P.probeUrlFor({name:"x",probeUrl:"http://192.168.1.5:8080/"}, []), "http://192.168.1.5:8080/");
+for (const target of ["169.254.169.254?x=@safe", "169.254.169.254#@safe", "user@169.254.1.2",
+    "2852039166", "0xa9fea9fe", "0251.0376.1.2", "169.254.1", "[::]", "[0:0:0:0:0:0:0:0]",
+    "[febf:0:0:0:0:0:0:1]", "[::ffff:169.254.1.2]", "[0:0:0:0:0:ffff:a9fe:102]",
+    "{nas,169.254.1.2}", "nas/{one,two}"]) {
+    assert.strictEqual(P.probeUrlFor({probeUrl: "http://" + target}, []), "", target);
+}
+for (const host of ["[::1]", "[0:0:0:0:0:0:0:1]", "[fd00::1]", "nas.lan", "my_server"]) {
+    const url = "https://" + host + ":8443/?email=a@b#@c";
+    assert.strictEqual(P.probeUrlFor({probeUrl: url}, []), url);
+}
 assert.strictEqual(P.parseProbeResults("http://a 200 12\nhttp://b 000 0")["http://b"].up, false);
 assert.strictEqual(P.composeFileArgs("/a/x.yml,/a/y.yml", (s) => "'" + s + "'"), "-f '/a/x.yml' -f '/a/y.yml'");
 assert.deepStrictEqual(P.pushSample([1,2,3], 4, 3), [2,3,4]);

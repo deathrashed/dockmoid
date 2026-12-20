@@ -1960,8 +1960,8 @@ Item {
         for (let id in targets) if (urls.indexOf(targets[id]) < 0) urls.push(targets[id])
         if (urls.length === 0) { if (Object.keys(probeState).length > 0) { probeState = ({}); applyProbes(); syncModel() } return }
         probesRunning = true
-        var list = urls.map(shellQuote).join(" ")
-        var cmd = "n=0; for u in " + list + "; do (r=$(curl -s -o /dev/null -m 5 -w '%{http_code} %{time_total}' \"$u\" 2>/dev/null); printf '%s %s\\n' \"$u\" \"${r:-000 0}\") & n=$((n+1)); if [ $((n%4)) -eq 0 ]; then wait; fi; done; wait"
+        const script = decodeURIComponent(String(Qt.resolvedUrl("../../scripts/probe.py")).replace(/^file:\/\//, ""))
+        const cmd = "exec python3 -I " + shellQuote(script) + " " + urls.map(shellQuote).join(" ")
         run(cmd, "probes", function (code, out) {
             backend.probesRunning = false
             backend.probedAtMs = Date.now()
@@ -2450,6 +2450,7 @@ Item {
         var cmd = expand(cfg[key], { "id": item.id || "", "name": shellQuote(item.name || "") })
         if (kind === "images" && !/^(?:sha256:)?[0-9a-f]+$/.test(item.id)) return
         if (kind === "networks" && !/^(?:sha256:)?[0-9a-f]+$/.test(item.id)) return
+        if (kind === "volumes" && !Parsers.isSafeToken(item.name)) return
         run(cmd, "rm-" + kind, function (code, out, err) {
             backend.reportResult(label, i18n("Removed"), i18n("Could not remove"), code, out, err)
             backend.fetchResources(kind)

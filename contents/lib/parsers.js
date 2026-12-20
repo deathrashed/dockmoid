@@ -849,10 +849,29 @@ function parseProbeRules(text) {
     return out;
 }
 
+/* A container label picks the URL, so it must not aim the widget at link-local
+   (cloud metadata), unspecified or IPv6 link-local addresses. */
+function isBlockedProbeHost(url) {
+    const authority = /^https?:\/\/([^\/?#]*)/.exec(url);
+    const hostPort = authority && authority[1].slice(authority[1].lastIndexOf("@") + 1);
+    const match = /^(?:\[([\da-f:.]+)\]|([\w.-]+))(?::\d+)?$/i.exec(hostPort || "");
+    if (!match || /[{}\x00-\x1f\x7f]/.test(url)) return true;
+    if (match[1]) {
+        const ip = match[1].toLowerCase();
+        if (/^fe[89ab][\da-f]:/.test(ip) || /^[0:]+$/.test(ip)) return true;
+        const mapped = /^[0:]+ffff:(.+)$/.exec(ip);
+        return !!mapped && /^(?:a9fe:|169\.254\.|0+:0+$|0\.0\.0\.0$)/.test(mapped[1]);
+    }
+    const host = match[2];
+    if (!/^(?:0x[\da-f]+|\d+)(?:\.(?:0x[\da-f]+|\d+))*\.?$/i.test(host)) return false;
+    return !/^(?:0|[1-9]\d{0,2})(?:\.(?:0|[1-9]\d{0,2})){3}$/.test(host)
+        || /^169\.254\./.test(host) || host === "0.0.0.0";
+}
+
 function probeUrlFor(rec, rules) {
-    var label = String(rec.probeUrl || "");
-    if (/^https?:\/\/[^\s'"`$\\]+$/.test(label)) return label;
-    for (var i = 0; i < rules.length; i++) {
+    const label = String(rec.probeUrl || "");
+    if (/^https?:\/\/[^\s'"`$\\]+$/.test(label) && !isBlockedProbeHost(label)) return label;
+    for (let i = 0; i < rules.length; i++) {
         if (rules[i].name === String(rec.name).toLowerCase()) return rules[i].url;
     }
     return "";
